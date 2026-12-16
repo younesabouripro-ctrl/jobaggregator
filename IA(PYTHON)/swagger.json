@@ -1,0 +1,497 @@
+{
+  "openapi" : "3.0.3",
+  "info" : {
+    "title" : "WeLoveDevs API for Epitech Hackathon",
+    "description": "This API is provided as-is, making you able to list/search in our currently published offers.\n\nThe usage is reserved to WeLoveDevs & Epitech users.\nSome limitations are implemented in order to ensure the stability and security of the data and the infrastructure :\n* You must provide an API Key while calling this API. This API Key can be retrieved by using this ad-hoc form : [https://epi-api.welovedevs.com/ask-for-api-key](https://epi-api.welovedevs.com/ask-for-api-key).\n* Every user (i.e. API Key) can call the API at a maximum rate of 1 call per second. You may encounter \"429\" HTTP status code if you try to use the API beyond this limitation.",
+    "version" : "1.0.0"
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths" : {
+    "/v1" : {
+      "get" : {
+        "security": [
+          {
+            "apiKey": []
+          }
+        ],
+        "parameters" : [ {
+          "name" : "page",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "default": 0,
+            "minimum": 0
+          }
+        }, {
+          "name" : "q",
+          "in" : "query",
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "size",
+          "in" : "query",
+          "schema" : {
+            "type" : "integer",
+            "default": 10,
+            "minimum": 0,
+            "maximum": 100
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "OK",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/PaginableJob"
+                }
+              }
+            }
+          },
+          "403" : {
+            "description" : "Denied (No or invalid API-Key provided)"
+          },
+          "429" : {
+            "description" : "Denied - rate limited (max. 1 request per second per API-Key)"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "Analytics" : {
+        "type" : "object",
+        "properties" : {
+          "applications" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "applyBtnClicks" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "atsApplications" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "cta" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "ctr" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "remoteApplications" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "totalApplications" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "updatedAt" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "visitsCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }
+      },
+      "ApplicationStat" : {
+        "type" : "object",
+        "properties" : {
+          "acceptanceRate" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "replyTime" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        }
+      },
+      "ApplicationStats" : {
+        "type" : "object",
+        "properties" : {
+          "allTime" : {
+            "$ref" : "#/components/schemas/ApplicationStat"
+          },
+          "last30Days" : {
+            "$ref" : "#/components/schemas/ApplicationStat"
+          },
+          "updatedAt" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }
+      },
+      "Contracts" : {
+        "type" : "object",
+        "properties" : {
+          "permanent" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "Details" : {
+        "type" : "object",
+        "properties" : {
+          "acceptRemote" : {
+            "type" : "string"
+          },
+          "contracts" : {
+            "$ref" : "#/components/schemas/Contracts"
+          },
+          "currency" : {
+            "type" : "string"
+          },
+          "locale" : {
+            "type" : "string"
+          },
+          "places" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "$ref" : "#/components/schemas/Place"
+            }
+          },
+          "professionId" : {
+            "type" : "string"
+          },
+          "remotePolicy" : {
+            "$ref" : "#/components/schemas/RemotePolicy"
+          },
+          "requiredExperience" : {
+            "oneOf": [
+              {
+                "format" : "int64",
+                "type" : "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "requiredExperiencePro" : {
+            "oneOf": [
+              {
+                "format" : "int64",
+                "type" : "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "start" : {
+            "type" : "string"
+          },
+          "salary" : {
+            "$ref" : "#/components/schemas/Salary"
+          }
+        }
+      },
+      "Gallery" : {
+        "type" : "object",
+        "properties" : {
+          "handle" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Geoloc" : {
+        "type" : "object",
+        "properties" : {
+          "lat" : {
+            "format" : "double",
+            "type" : "number"
+          },
+          "lng" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        }
+      },
+      "Job" : {
+        "type" : "object",
+        "properties" : {
+          "companyId" : {
+            "type" : "string"
+          },
+          "contractTypes" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "createdAt" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "creatorId" : {
+            "type" : "string"
+          },
+          "description" : {
+            "type" : "string"
+          },
+          "descriptionPreview" : {
+            "type" : "string"
+          },
+          "details" : {
+            "$ref" : "#/components/schemas/Details"
+          },
+          "helmetHandle" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "lastUpdate" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "publishDate" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "premium" : {
+            "oneOf": [
+              {
+                "format": "int64",
+                "type": "integer"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          },
+          "profession" : {
+            "$ref" : "#/components/schemas/Profession"
+          },
+          "seoAlias" : {
+            "type" : "string"
+          },
+          "skillsList" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/SkillsList"
+            }
+          },
+          "status" : {
+            "type" : "string"
+          },
+          "title" : {
+            "type" : "string"
+          },
+          "smallCompany" : {
+            "$ref" : "#/components/schemas/SmallCompany"
+          },
+          "_geoloc" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Geoloc"
+            }
+          },
+          "objectID" : {
+            "type" : "string"
+          },
+          "formattedPlaces" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "type" : {
+            "type" : "string"
+          },
+          "application30Days" : {
+            "type" : "boolean"
+          },
+          "applicationStats" : {
+            "$ref" : "#/components/schemas/ApplicationStats"
+          },
+          "reference" : {
+            "type" : "string"
+          },
+          "rawDescription" : {
+            "type" : "string"
+          },
+          "ranking" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "analytics" : {
+            "$ref" : "#/components/schemas/Analytics"
+          }
+        }
+      },
+      "LangContent" : {
+        "type" : "object",
+        "properties" : {
+          "displayName" : {
+            "type" : "string"
+          },
+          "name" : {
+            "type" : "string"
+          }
+        }
+      },
+      "PaginableJob" : {
+        "type" : "object",
+        "properties" : {
+          "totalCount" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "values" : {
+            "type" : "array",
+            "items" : {
+              "$ref" : "#/components/schemas/Job"
+            }
+          }
+        }
+      },
+      "Place" : {
+        "oneOf": [
+          {
+            "type" : "object",
+            "properties" : {
+              "position" : {
+                "format" : "int64",
+                "type" : "integer"
+              },
+              "precise" : {
+                "type" : "boolean"
+              },
+              "updatedAt" : {
+                "format" : "int64",
+                "type" : "integer"
+              }
+            }
+          },
+          {
+            "format": "int64",
+            "type": "integer"
+          }
+        ]
+      },
+      "Profession" : {
+        "type" : "object",
+        "properties" : {
+          "algoliaKeyword" : {
+            "type" : "string"
+          },
+          "langContent" : {
+            "type" : "object",
+            "additionalProperties" : {
+              "$ref" : "#/components/schemas/LangContent"
+            }
+          }
+        }
+      },
+      "RemotePolicy" : {
+        "type" : "object",
+        "properties" : {
+          "daysPerWeek" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "frequency" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Salary" : {
+        "type" : "object",
+        "properties" : {
+          "currency" : {
+            "type" : "string"
+          },
+          "max" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "min" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "recurrence" : {
+            "type" : "string"
+          },
+          "maxPerYear" : {
+            "format" : "int64",
+            "type" : "integer"
+          }
+        }
+      },
+      "SkillsList" : {
+        "type" : "object",
+        "properties" : {
+          "name" : {
+            "type" : "string"
+          },
+          "value" : {
+            "format" : "double",
+            "type" : "number"
+          }
+        }
+      },
+      "SmallCompany" : {
+        "type" : "object",
+        "properties" : {
+          "companyName" : {
+            "type" : "string"
+          },
+          "handle" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "seoAlias" : {
+            "type" : "string"
+          },
+          "gallery" : {
+            "$ref" : "#/components/schemas/Gallery"
+          },
+          "companyType" : {
+            "format" : "int64",
+            "type" : "integer"
+          },
+          "companyTypeExplicit" : {
+            "type" : "string"
+          },
+          "sectors" : {
+            "type" : "array",
+            "items" : {
+              "type" : "string"
+            }
+          },
+          "fallbackGalleryUrl" : {
+            "type" : "string"
+          }
+        }
+      },
+      "Type" : {
+        "enum" : [ "free", "qcm" ],
+        "type" : "string"
+      }
+    },
+    "securitySchemes" : {
+      "apiKey" : {
+        "type" : "apiKey",
+        "description" : "API Key provided via email at [https://epi-api.welovedevs.com/ask-for-api-key](https://epi-api.welovedevs.com/ask-for-api-key)",
+        "name" : "X-API-Key",
+        "in" : "header"
+      }
+    }
+  }
+}

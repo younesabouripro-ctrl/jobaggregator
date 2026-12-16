@@ -1,0 +1,12 @@
+requests
+python-dotenv
+sentence-transformers
+numpy
+spacy
+pytest
+fastapi[standard]
+pydantic
+cryptography
+pyjwt
+geopy
+#python -m spacy download fr_core_news_sm

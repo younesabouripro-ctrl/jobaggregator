@@ -1,0 +1,148 @@
+[
+    {
+        "companyId": "yYSXg3ED8kNi04GBc8srtPGzWmg2",
+        "contractTypes": [
+            "permanent"
+        ],
+        "createdAt": 1723629215490000,
+        "creatorId": "2YSM6JomOiXbAtS1xfYmfOjpLHL2",
+        "descriptionPreview": "Concepteur-développeur confirmé, vous disposez d'au moins 2 ans d'expériences en développement en Java.\nNous recherchons des développeurs passionnés qui se démarquent par leur culture technologique, leur esprit d’équipe et leur pragmatisme.\nNous offrons un environnement bienveillant où le partage est une valeur clé tant entre nous qu'envers la communauté open source.\nAu sein d'une équipe, vos miss",
+        "details": {
+            "acceptRemote": "REGULARLY",
+            "contracts": {
+                "permanent": true
+            },
+            "locale": "fr",
+            "places": {
+                "EiVSdWUgZHUgQ2hlbWluIGRlIEZlciwgUm91YmFpeCwgRnJhbmNlIi4qLAoUChIJecNhE-Yow0cRSB3nE4pXtcQSFAoSCWmK__aRKMNHEbBZZIE-8QoE": {
+                    "position": 2,
+                    "precise": true,
+                    "updatedAt": 1666613805197
+                }
+            },
+            "professionId": "-Mx3kkb13fZejNbGASKP",
+            "remotePolicy": {
+                "daysPerWeek": 2,
+                "frequency": "hybrid"
+            },
+            "requiredExperience": 2,
+            "requiredExperiencePro": 0,
+            "start": "2022/04/04",
+            "salary": {
+                "max": 50,
+                "min": 32,
+                "recurrence": "year",
+                "maxPerYear": 50
+            }
+        },
+        "helmetHandle": "s0sQmPnSwqPJBEtLUr8A",
+        "id": "-Nu9kMsCy_zqJqv4CPpr",
+        "lastUpdate": 1776169891329000,
+        "publishDate": 1776169891329000,
+        "premium": true,
+        "profession": {
+            "algoliaKeyword": "fullstack",
+            "langContent": {
+                "en": {
+                    "displayName": "Fullstack developer",
+                    "name": "Full stack developer"
+                },
+                "fr": {
+                    "displayName": "Développeur.euse Full stack",
+                    "name": "Développeur Full stack"
+                }
+            }
+        },
+        "seoAlias": "ingenieur-developpeurse-java-ou-web-confirmee-ubik-ingenierie",
+        "skillsList": [
+            {
+                "name": "Java",
+                "value": 100.0
+            },
+            {
+                "name": "Spring",
+                "value": 70.0
+            },
+            {
+                "name": "Angular",
+                "value": 50.0
+            },
+            {
+                "name": "vueJS",
+                "value": 50.0
+            },
+            {
+                "name": "React",
+                "value": 50.0
+            },
+            {
+                "name": "Javascript",
+                "value": 30.0
+            },
+            {
+                "name": "PostgreSQL",
+                "value": 70.0
+            },
+            {
+                "name": "Docker",
+                "value": 70.0
+            },
+            {
+                "name": "NodeJS",
+                "value": 50.0
+            },
+            {
+                "name": "Git",
+                "value": 80.0
+            },
+            {
+                "name": "Kubernetes",
+                "value": 50.0
+            }
+        ],
+        "status": "JOB_PUBLISHED",
+        "title": "Développeur.se  Full stack Java",
+        "smallCompany": {
+            "companyName": "UBIK Ingénierie",
+            "handle": "iB6MEKUeT5OUfHEAip0t",
+            "id": "yYSXg3ED8kNi04GBc8srtPGzWmg2",
+            "seoAlias": "ubik-ingenierie",
+            "gallery": {
+                "handle": "sxNpvr0HRiOeelZ86i3f"
+            },
+            "companyType": 3,
+            "companyTypeExplicit": "service_company",
+            "sectors": [
+                "Consulting_Professional_Services"
+            ]
+        },
+        "_geoloc": [
+            {
+                "lat": 50.6944741,
+                "lng": 3.164871
+            }
+        ],
+        "objectID": "-Nu9kMsCy_zqJqv4CPpr",
+        "formattedPlaces": [
+            "Roubaix, France"
+        ],
+        "type": "company_job",
+        "application30Days": true,
+        "reference": "NU9KMSCY",
+        "ranking": 10,
+        "analytics": {
+            "applications": 266,
+            "applyBtnClicks": 343,
+            "atsApplications": 0,
+            "cta": 1.952150300895347,
+            "ctr": 2.517246440628211,
+            "remoteApplications": 0,
+            "totalApplications": 266,
+            "updatedAt": 1777743075614000,
+            "visitsCount": 13626
+        }
+    },
+    {
+        "id": "-Nu9kMsCy_zqJqv4CPpr"
+    }
+]

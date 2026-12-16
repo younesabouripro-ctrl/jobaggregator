@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "MONITORING-MICROSERVICE"
+    static_configs:
+      - targets: ["localhost:9091"]
+#prometheus --config.file=prometheus.yml
+#brew services start grafana
